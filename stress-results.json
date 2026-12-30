@@ -1,0 +1,32 @@
+{
+  "ring": {
+    "trials": 1000,
+    "active": 1000,
+    "both": 1000,
+    "min_relative_slack": -1.4748180454660087e-10
+  },
+  "perturbed": {
+    "trials": 1000,
+    "active": 992,
+    "both": 982,
+    "min_relative_slack": 2.079999852640936e-08
+  },
+  "multicycle": {
+    "trials": 1000,
+    "active": 950,
+    "both": 919,
+    "min_relative_slack": 2.5008738059620322e-05
+  },
+  "nearly_stalled": {
+    "trials": 1000,
+    "active": 942,
+    "both": 671,
+    "min_relative_slack": 4.348054873093421e-07
+  },
+  "unequal_clocks": {
+    "trials": 1000,
+    "active": 1000,
+    "both": 1000,
+    "min_relative_slack": -3.1093106954695896e-10
+  }
+}
