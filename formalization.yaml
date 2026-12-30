@@ -1,0 +1,184 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Hidden Timing",
+    "description": "For two finite weighted networks joined by shared boundary edges, a bound on the initial exit density and two moment statistics force a lower bound on the sum of edge entropy costs. The result holds for arbitrary finite sizes under the balance and killed moment equations. Two specializations give exact additive improvements of 13/300 and 361/630 at the benchmark inputs.",
+    "authors": [
+      "Plasma Lemon"
+    ],
+    "license": "CC-BY-4.0",
+    "responsible_maintainers": [
+      "Plasma Lemon"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "cond-mat.stat-mech"
+    ],
+    "msc2020": [
+      "60J27",
+      "82C03"
+    ]
+  },
+  "sources": [
+    {
+      "title": "The hidden cost of precise timing in a binary signal",
+      "authors": [
+        "Plasma Lemon"
+      ],
+      "contributors": [
+        {
+          "name": "Plasma Lemon",
+          "role": "Project direction"
+        },
+        {
+          "name": "ChatGPT",
+          "role": "Proof, manuscript, experiments and formalization"
+        }
+      ],
+      "type": "manuscript",
+      "id": "https://github.com/plasma-lemon/Hidden-Timing/blob/023b55888537ff85f4a251f630cada1254e227fd/README.md",
+      "location": "Statement and benchmark inputs",
+      "relationship": "formalizes",
+      "note": "The finite equations and the exact cost inequalities are formalized. The interpretation in terms of Markov chains is informal."
+    },
+    {
+      "title": "When Time-Reversible Sensor Records Require Hidden Dissipation",
+      "authors": [
+        "Andrey V. Dobrynin",
+        "Anastasia Stroujkova"
+      ],
+      "id": "https://arxiv.org/abs/2611.24898",
+      "relationship": "background",
+      "note": "Sensor inputs and endpoint comparison."
+    },
+    {
+      "title": "Thermodynamic Realizability of Hidden Markov Processes: Attainment, Observable Certificates, an Architecture-Independent Floor, and the Price of Architecture",
+      "authors": [
+        "Murad Aznagulov"
+      ],
+      "id": "https://arxiv.org/abs/2609.14623v2",
+      "relationship": "background",
+      "note": "Renewal benchmark."
+    },
+    {
+      "title": "Hidden architecture and the thermodynamic cost of an exact stochastic signal",
+      "authors": [
+        "Evidence Press"
+      ],
+      "id": "https://evidencepress.org/releases/hidden-architecture-exact-signal/",
+      "relationship": "background",
+      "note": "Prior initial-density lower bound. The present proof derives its boundary inequality internally and adds variance information."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/plasma-lemon/Hidden-Timing/blob/023b55888537ff85f4a251f630cada1254e227fd/Timing.lean",
+      "relationship": "adapts",
+      "note": "Same project and proofs. The final statements expand the internal costs to expose all edge sums directly."
+    }
+  ],
+  "status": {
+    "scope": "Real inequalities for arbitrary finite networks satisfying the displayed stationarity, exit flux and first two moment equations. The two specializations take benchmark statistics as inputs. No optimality, probabilistic construction, independent priority check or limiting statement is claimed.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Timing.network",
+        "file": "Timing.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Timing.sensor",
+        "file": "Timing.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Timing.renewal",
+        "file": "Timing.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "ChatGPT"
+        ],
+        "framework": "ChatGPT and Codex",
+        "tool_setup": "Lean 4.37.1 with Mathlib in the Lean web editor, Python with NumPy and JavaScript. Exact model versions were not recorded.",
+        "cost": {
+          "wall_time": "Not tracked",
+          "spend_usd": "Not tracked",
+          "hardware": "Windows PC and hosted tools"
+        },
+        "prompting_notes": "Plasma Lemon requested discovery, attempted falsification, prior art checks, verification and publication."
+      }
+    ],
+    "notes": "ChatGPT generated the argument, code, proofs and tests under Plasma Lemon's direction."
+  },
+  "fidelity": {
+    "divergences": "The finite algebraic formulation begins after identifying normalized network quantities with stochastic observables. Existence of the Markov moments, the identification of their equations, benchmark statistics and numerical upper bounds are outside the formal proof."
+  },
+  "review": {
+    "status": "self-assessed",
+    "reviewers": [],
+    "notes": "Lean verified the solution. The three deliberate statement placeholders in Challenge are excluded from solution counts. Independent review is pending."
+  },
+  "alignment": {
+    "namespace": "Timing",
+    "statements": [
+      {
+        "source": "Statement",
+        "lean": "Timing.network",
+        "module": "Timing",
+        "status": "proved",
+        "note": "The per-cycle bound from the two blocks and shared edge flows."
+      },
+      {
+        "source": "Benchmark inputs, sensor",
+        "lean": "Timing.sensor",
+        "module": "Timing",
+        "status": "proved",
+        "note": "Exact increment at the specified normalized sensor inputs."
+      },
+      {
+        "source": "Benchmark inputs, renewal",
+        "lean": "Timing.renewal",
+        "module": "Timing",
+        "status": "proved",
+        "note": "Exact increment with the nonexponential block first."
+      }
+    ]
+  },
+  "acknowledgements": "Plasma Lemon, project direction. ChatGPT generated the proof and tests. The project uses Lean and Mathlib."
+}

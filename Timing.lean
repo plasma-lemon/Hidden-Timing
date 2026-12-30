@@ -424,7 +424,8 @@ theorem network {w t : E → ℝ} (B : Block w t I V) (C : Block w (fun i => -t 
     {d : ℝ} (hd : 0 < d) (init : avg w (fun i => (1+t i)*B.k (B.e i)) ≤ 1-d^2)
     (pos : 0 ≤ B.y) (pos' : 0 ≤ C.y) (small : 3*B.y ≤ d^2) (small' : 3*C.y ≤ d^2) :
     4*d*A d + fee (d^2) B.y + fee (d^2) C.y ≤
-      4*avg w (fun i => |t i| * A |t i|) + cost B.side + cost C.side :=
+      4*avg w (fun i => |t i| * A |t i|) + 4*avg B.v (fun i => |B.j i| * A |B.j i|) +
+      4*avg C.v (fun i => |C.j i| * A |C.j i|) :=
   twoSides B.side C.side hw hn ht bal _ B.hk B.mass hd init pos pos' small small'
 
 #print axioms network
@@ -434,7 +435,8 @@ theorem sensor {w t : E → ℝ} (B : Block w t I V) (C : Block w (fun i => -t i
     (init : avg w (fun i => (1+t i)*B.k (B.e i)) ≤ 108/121)
     (hb : B.y = 13/671) (hc : C.y = 13/671) :
     11/48*(4*(√13/11)*A (√13/11)) + 13/300 ≤
-      11/48*(4*avg w (fun i => |t i| * A |t i|) + cost B.side + cost C.side) := by
+      11/48*(4*avg w (fun i => |t i| * A |t i|) + 4*avg B.v (fun i => |B.j i| * A |B.j i|) +
+      4*avg C.v (fun i => |C.j i| * A |C.j i|)) := by
   have q : (√13/11 : ℝ)^2 = 13/121 := by rw [div_pow, sq_sqrt (by norm_num)]; norm_num
   have r := network B C hw hn ht bal (d := √13/11) (by positivity)
     (by rw [q]; norm_num; exact init) (by rw [hb]; norm_num) (by rw [hc]; norm_num)
@@ -448,7 +450,8 @@ theorem renewal {w t : E → ℝ} (B : Block w t I V) (C : Block w (fun i => -t 
     (init : avg w (fun i => (1+t i)*B.k (B.e i)) ≤ 80/441)
     (hb : B.y = 361/1323) (hc : C.y = 0) :
     7/20*(4*(19/21)*A (19/21)) + 361/630 ≤
-      7/20*(4*avg w (fun i => |t i| * A |t i|) + cost B.side + cost C.side) := by
+      7/20*(4*avg w (fun i => |t i| * A |t i|) + 4*avg B.v (fun i => |B.j i| * A |B.j i|) +
+      4*avg C.v (fun i => |C.j i| * A |C.j i|)) := by
   have r := network B C hw hn ht bal (d := 19/21) (by norm_num)
     (by norm_num; exact init) (by rw [hb]; norm_num) (by rw [hc])
     (by rw [hb]; norm_num) (by rw [hc]; norm_num)

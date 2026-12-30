@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Timing",
+  "theorem_names": [
+    "Timing.network",
+    "Timing.sensor",
+    "Timing.renewal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
